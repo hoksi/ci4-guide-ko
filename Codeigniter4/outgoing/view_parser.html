@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>파서 보기 &mdash; CodeIgniter 4.7.5 문서</title>
+  <title>파서 보기 &mdash; CodeIgniter 4.7.6 문서</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=eacb1234" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
@@ -15,13 +15,13 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=eb4ecb32"></script>
+      <script src="../_static/documentation_options.js?v=461ebbfe"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=afa94a99"></script>
       <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
       <script src="../_static/js/carbon.js?v=b287325f"></script>
-      <script src="../_static/js/version_switcher.js?v=124a45e9"></script>
+      <script src="../_static/js/version_switcher.js?v=2d2083b2"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
@@ -749,107 +749,109 @@
 <tr class="row-even"><td><p>abs</p></td>
 <td></td>
 <td><p>숫자의 절대값을 표시합니다.</p></td>
-<td><p>{ v|abs }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|abs</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>capitalize</p></td>
 <td></td>
 <td><p>문자열을 문장 케이스로 표시합니다. 첫 글자는 모두 소문자이고 대문자입니다.</p></td>
-<td><p>{ v|capitalize}</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|capitalize}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>date</p></td>
 <td><p>형식(Y-m-d)</p></td>
 <td><p>PHP <strong>날짜</strong> 호환 형식 문자열입니다.</p></td>
-<td><p>{ v|date(Y-m-d) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|date(Y-m-d)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>date_modify</p></td>
 <td><p>더하거나 뺄 값</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">+5</span> <span class="pre">day</span></code> 또는 <code class="docutils literal notranslate"><span class="pre">-1</span> <span class="pre">week</span></code>과 같이 날짜를 수정하기 위한 <strong>strtotime</strong> 호환 문자열입니다.</p></td>
-<td><p>{ v|date_modify(+1 day) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|date_modify(+1</span> <span class="pre">day)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>default</p></td>
 <td><p>기본값</p></td>
 <td><p>변수가 <a class="reference external" href="https://www.php.net/manual/en/function.empty.php">empty()</a>인 경우 기본값을 표시합니다.</p></td>
-<td><p>{ v|default(just in case) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|default(just</span> <span class="pre">in</span> <span class="pre">case)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>esc</p></td>
 <td><p>HTML, 속성, CSS, JS</p></td>
 <td><p>데이터를 이스케이프할 컨텍스트를 지정합니다.</p></td>
-<td><p>{ v|esc(attr) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|esc(attr)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>excerpt</p></td>
 <td><p>문구, 반경</p></td>
 <td><p>주어진 구문에서 단어 반경 내의 텍스트를 반환합니다. <strong>발췌</strong> 도우미 기능과 동일합니다.</p></td>
-<td><p>{ v|excerpt(green giant, 20) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|excerpt(green</span> <span class="pre">giant,</span> <span class="pre">20)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>highlight</p></td>
 <td><p>문구</p></td>
-<td><p>‘&lt;mark&gt;&lt;/mark&gt;’ 태그를 사용하여 텍스트 내에서 특정 문구를 강조 표시합니다.</p></td>
-<td><p>{ v|highlight(view parser) }</p></td>
+<td><p>Highlights a given phrase within the text using
+<code class="docutils literal notranslate"><span class="pre">&lt;mark&gt;&lt;/mark&gt;</span></code> tags.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|highlight(view</span> <span class="pre">parser)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>highlight_code</p></td>
 <td></td>
 <td><p>HTML/CSS로 코드 샘플을 강조 표시합니다.</p></td>
-<td><p>{ v|highlight_code }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|highlight_code</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>limit_chars</p></td>
 <td><p>제한</p></td>
 <td><p>문자 수를 $limit으로 제한합니다.</p></td>
-<td><p>{ v|limit_chars(100) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|limit_chars(100)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>limit_words</p></td>
 <td><p>제한</p></td>
 <td><p>단어 수를 $limit으로 제한합니다.</p></td>
-<td><p>{ v|limit_words(20) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|limit_words(20)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>local_currency</p></td>
 <td><p>통화, 로케일, 분수</p></td>
 <td><p>통화의 현지화된 버전을 표시합니다. “통화” 값은 3자리 ISO 4217 통화 코드입니다.</p></td>
-<td><p>{ v|local_currency(EUR,en_US) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|local_currency(EUR,en_US)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>local_number</p></td>
 <td><p>유형, 정밀도, 로케일</p></td>
 <td><p>숫자의 현지화된 버전을 표시합니다. “유형”은 소수, 통화, 백분율, 과학, 철자법, 서수, 기간 중 하나일 수 있습니다.</p></td>
-<td><p>{ v|local_number(decimal,2,en_US) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|local_number(decimal,2,en_US)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>lower</p></td>
 <td></td>
 <td><p>문자열을 소문자로 변환합니다.</p></td>
-<td><p>{ v|lower }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|lower</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>nl2br</p></td>
 <td></td>
-<td><p>모든 개행 문자(n)를 HTML &lt;br/&gt; 태그로 바꿉니다.</p></td>
-<td><p>{ v|nl2br }</p></td>
+<td><p>Replaces all newline characters (<code class="docutils literal notranslate"><span class="pre">\n</span></code>) to an HTML
+<code class="docutils literal notranslate"><span class="pre">&lt;br/&gt;</span></code> tag.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|nl2br</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>number_format</p></td>
 <td><p>자릿수</p></td>
 <td><p>파서 내에서 사용할 수 있도록 PHP <strong>number_format</strong> 함수를 래핑합니다.</p></td>
-<td><p>{ v|number_format(3) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|number_format(3)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>prose</p></td>
 <td></td>
 <td><p>텍스트 본문을 가져와서 <strong>auto_typography()</strong> 메서드를 사용하여 더 보기 좋고 읽기 쉬운 산문으로 바꿉니다.</p></td>
-<td><p>{ v|prose }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|prose</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>round</p></td>
 <td><p>장소, 유형</p></td>
 <td><p>숫자를 지정된 위치로 반올림합니다. 대신 <strong>ceil</strong> 및 <strong>floor</strong> 유형을 전달하여 해당 함수를 사용할 수 있습니다.</p></td>
-<td><p>{ v|round(3) } { v|round(ceil) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|round(3)</span> <span class="pre">}</span></code> <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|round(ceil)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>strip_tags</p></td>
 <td><p>허용되는 문자</p></td>
 <td><p>PHP <strong>strip_tags</strong>를 래핑합니다. 허용된 태그 문자열을 허용할 수 있습니다.</p></td>
-<td><p>{ v|strip_tags(&lt;br&gt;) }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|strip_tags(&lt;br&gt;)</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>title</p></td>
 <td></td>
 <td><p>문자열의 “제목 케이스” 버전을 모두 소문자로 표시하고 각 단어는 대문자로 표시합니다.</p></td>
-<td><p>{ v|title }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|title</span> <span class="pre">}</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>upper</p></td>
 <td></td>
 <td><p>문자열을 모두 대문자로 표시합니다.</p></td>
-<td><p>{ v|upper }</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">v|upper</span> <span class="pre">}</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -1350,7 +1352,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 10월 13, 2026
+      <span class="lastupdated">최종 업데이트: 11월 02, 2026
       </span></p>
   </div>
 

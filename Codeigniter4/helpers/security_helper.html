@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>보안(Security) 헬퍼 &mdash; CodeIgniter 4.7.5 문서</title>
+  <title>보안(Security) 헬퍼 &mdash; CodeIgniter 4.7.6 문서</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=eacb1234" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
@@ -15,13 +15,13 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=eb4ecb32"></script>
+      <script src="../_static/documentation_options.js?v=461ebbfe"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=afa94a99"></script>
       <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
       <script src="../_static/js/carbon.js?v=b287325f"></script>
-      <script src="../_static/js/version_switcher.js?v=124a45e9"></script>
+      <script src="../_static/js/version_switcher.js?v=2d2083b2"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
@@ -328,6 +328,11 @@
 </dd>
 </dl>
 <p>디렉터리 탐색 공격으로부터 보호합니다.</p>
+<p>백슬래시는 항상 제거됩니다. <code class="docutils literal notranslate"><span class="pre">$relativePath</span></code>가 <code class="docutils literal notranslate"><span class="pre">true</span></code>이면 <code class="docutils literal notranslate"><span class="pre">path/to/file.txt</span></code>와 같은 상대 경로를 허용하기 위해 슬래시는 그대로 유지되며, 상위 디렉터리 이동 시퀀스(<code class="docutils literal notranslate"><span class="pre">../</span></code>)는 제거됩니다.</p>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>이 헬퍼에 상대 경로를 전달할 때는 Windows를 포함해 디렉터리 구분자로 슬래시(<code class="docutils literal notranslate"><span class="pre">/</span></code>)를 사용하십시오.</p>
+</div>
 <p>자세한 내용은 <a class="reference internal" href="../libraries/security.html"><span class="doc">보안(Security) 라이브러리</span></a>의 문서를 참조하십시오.</p>
 </dd></dl>
 
@@ -396,7 +401,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 10월 13, 2026
+      <span class="lastupdated">최종 업데이트: 11월 02, 2026
       </span></p>
   </div>
 

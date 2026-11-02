@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>데이터베이스 구성 &mdash; CodeIgniter 4.7.5 문서</title>
+  <title>데이터베이스 구성 &mdash; CodeIgniter 4.7.6 문서</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=eacb1234" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
@@ -15,13 +15,13 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=eb4ecb32"></script>
+      <script src="../_static/documentation_options.js?v=461ebbfe"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=afa94a99"></script>
       <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
       <script src="../_static/js/carbon.js?v=b287325f"></script>
-      <script src="../_static/js/version_switcher.js?v=124a45e9"></script>
+      <script src="../_static/js/version_switcher.js?v=2d2083b2"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
@@ -617,12 +617,7 @@
 <td><p>데이터베이스에 연결하는 데 사용되는 비밀번호입니다. (<code class="docutils literal notranslate"><span class="pre">SQLite3</span></code>에서는 이것을 사용하지 않습니다.)</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>database</strong></p></td>
-<td><p>연결하려는 데이터베이스의 이름입니다.</p>
-<div class="admonition note">
-<p class="admonition-title">참고</p>
-<p>CodeIgniter는 테이블 및 열 이름에 점(<code class="docutils literal notranslate"><span class="pre">.</span></code>)을 지원하지 않습니다. v4.5.0부터 점이 포함된 데이터베이스 이름을 지원합니다.</p>
-</div>
-</td>
+<td><p>연결하려는 데이터베이스의 이름입니다.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>DBDriver</strong></p></td>
 <td><p>데이터베이스 드라이버 이름입니다. 대소문자는 드라이버 이름과 일치해야 합니다. 사용자 정의 드라이버를 사용하려면 완전한 클래스 이름을 지정할 수 있습니다. 지원되는 드라이버: <code class="docutils literal notranslate"><span class="pre">MySQLi</span></code>, <code class="docutils literal notranslate"><span class="pre">Postgre</span></code>, <code class="docutils literal notranslate"><span class="pre">SQLite3</span></code>, <code class="docutils literal notranslate"><span class="pre">SQLSRV</span></code>, <code class="docutils literal notranslate"><span class="pre">OCI8</span></code>.</p></td>
@@ -661,12 +656,7 @@
 <td><p>데이터베이스 포트 번호 - 기본 포트(또는 <code class="docutils literal notranslate"><span class="pre">SQLSRV</span></code>를 사용하는 동적 포트)에 대한 빈 문자열 <code class="docutils literal notranslate"><span class="pre">''</span></code>입니다.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>foreignKeys</strong></p></td>
-<td><p>(<code class="docutils literal notranslate"><span class="pre">SQLite3</span></code> 전용) true/false (boolean) - 외래 키 제약 조건을 활성화할지 여부입니다.</p>
-<div class="admonition important">
-<p class="admonition-title">중요</p>
-<p>SQLite3 외래 키 제약 조건은 기본적으로 비활성화되어 있습니다. <a class="reference external" href="https://www.sqlite.org/pragma.html#pragma_foreign_keys">SQLite 문서</a>를 참조하세요. 외래 키 제약 조건을 적용하려면 이 구성 항목을 true로 설정하세요.</p>
-</div>
-</td>
+<td><p>(<code class="docutils literal notranslate"><span class="pre">SQLite3</span></code> 전용) true/false (boolean) - 외래 키 제약 조건을 활성화할지 여부입니다.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>busyTimeout</strong></p></td>
 <td><p>(<code class="docutils literal notranslate"><span class="pre">SQLite3</span></code> 전용) 밀리초(int) - 테이블이 잠겨 있을 때 지정된 시간 동안 절전 모드로 전환됩니다.</p></td>
@@ -681,10 +671,31 @@
 <td><p>(<code class="docutils literal notranslate"><span class="pre">MySQLi</span></code> 전용) true/false (boolean) - MYSQLI_CLIENT_FOUND_ROWS 활성화 여부.</p></td>
 </tr>
 <tr class="row-even"><td><p><strong>dateFormat</strong></p></td>
-<td><p>기본 날짜/시간 형식은 PHP의 <a class="reference external" href="https://www.php.net/manual/en/datetime.format.php">DateTime 형식</a>입니다. * <code class="docutils literal notranslate"><span class="pre">date</span></code> - 날짜 형식 * <code class="docutils literal notranslate"><span class="pre">datetime</span></code> - 날짜 및 시간 형식 * <code class="docutils literal notranslate"><span class="pre">datetime-ms</span></code> - 밀리초 형식의 날짜 및 시간 * <code class="docutils literal notranslate"><span class="pre">datetime-us</span></code> - 마이크로초 형식의 날짜 및 시간 * <code class="docutils literal notranslate"><span class="pre">time</span></code> - 시간 형식 v4.5.0부터 사용할 수 있으며 값을 얻을 수 있습니다(예: <code class="docutils literal notranslate"><span class="pre">$db-&gt;dateFormat['datetime']</span></code>). 현재 데이터베이스 드라이버는 이러한 값을 직접 사용하지 않지만 <a class="reference internal" href="../models/model.html#model-saving-dates"><span class="std std-ref">Model</span></a>는 이 값을 사용합니다.</p></td>
+<td><p>기본 날짜/시간 형식은 PHP의 <a class="reference external" href="https://www.php.net/manual/en/datetime.format.php">DateTime 형식</a>이며, 키는 표 아래에 나열되어 있습니다.</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>CodeIgniter는 테이블 및 열 이름에 점(<code class="docutils literal notranslate"><span class="pre">.</span></code>)을 지원하지 않습니다. v4.5.0부터 점이 포함된 데이터베이스 이름을 지원합니다.</p>
+</div>
+<div class="admonition important">
+<p class="admonition-title">중요</p>
+<p>SQLite3 Foreign Key constraint is disabled by default.
+See <a class="reference external" href="https://www.sqlite.org/pragma.html#pragma_foreign_keys">SQLite documentation</a>.
+To enforce Foreign Key constraint, set <strong>foreignKeys</strong> to true.</p>
+</div>
+<p><strong>dateFormat</strong> 배열은 다음 키를 가집니다:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">date</span></code>        - 날짜 형식</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">datetime</span></code>    - 날짜 및 시간 형식</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">datetime-ms</span></code> - 밀리초 단위 날짜 및 시간 형식</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">datetime-us</span></code> - 마이크로초 단위 날짜 및 시간 형식</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">time</span></code>        - 시간 형식</p></li>
+</ul>
+<p>This can be used since v4.5.0, and you can get the value, e.g., <code class="docutils literal notranslate"><span class="pre">$db-&gt;dateFormat['datetime']</span></code>.
+Currently, the database drivers do not use these values directly,
+but <a class="reference internal" href="../models/model.html#model-saving-dates"><span class="std std-ref">Model</span></a> uses them.</p>
 <div class="admonition note">
 <p class="admonition-title">참고</p>
 <p>사용 중인 데이터베이스 드라이버(<code class="docutils literal notranslate"><span class="pre">MySQLi</span></code>, <code class="docutils literal notranslate"><span class="pre">Postgre</span></code> 등)에 따라 모든 값이 필요한 것은 아닙니다. 예를 들어, <code class="docutils literal notranslate"><span class="pre">SQLite3</span></code>을 사용하는 경우 사용자 이름이나 비밀번호를 제공할 필요가 없으며 데이터베이스 이름이 데이터베이스 파일의 경로가 됩니다.</p>
@@ -736,7 +747,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 10월 13, 2026
+      <span class="lastupdated">최종 업데이트: 11월 02, 2026
       </span></p>
   </div>
 

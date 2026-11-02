@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>버전 4.7.0 &mdash; CodeIgniter 4.7.5 문서</title>
+  <title>버전 4.7.0 &mdash; CodeIgniter 4.7.6 문서</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=eacb1234" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
@@ -15,13 +15,13 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=eb4ecb32"></script>
+      <script src="../_static/documentation_options.js?v=461ebbfe"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=afa94a99"></script>
       <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
       <script src="../_static/js/carbon.js?v=b287325f"></script>
-      <script src="../_static/js/version_switcher.js?v=124a45e9"></script>
+      <script src="../_static/js/version_switcher.js?v=2d2083b2"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
@@ -601,7 +601,7 @@
 <li><p><strong>Encryption:</strong> 암호화 키 교체를 지원하는 <code class="docutils literal notranslate"><span class="pre">Config\Encryption::$previousKeys</span></code> 설정 옵션이 추가되었습니다. 현재 키로 복호화에 실패하면 시스템이 자동으로 이전 키로 폴백하여, 이전에 암호화된 데이터에 대한 접근을 잃지 않고 암호화 키를 교체할 수 있습니다.</p></li>
 <li><p><strong>Image:</strong> <code class="docutils literal notranslate"><span class="pre">ImageMagickHandler</span></code>가 PHP <code class="docutils literal notranslate"><span class="pre">imagick</span></code> 확장에만 의존하도록 재작성되었습니다.</p></li>
 <li><p><strong>Image:</strong> 개인 정보 보호를 위해 이미지 메타데이터를 제거하는 <code class="docutils literal notranslate"><span class="pre">ImageMagickHandler::clearMetadata()</span></code> 메서드가 추가되었습니다.</p></li>
-<li><p><strong>ResponseTrait:</strong> 페이지네이션된 API 응답을 단순화하는 <code class="docutils literal notranslate"><span class="pre">paginate</span></code> 메서드가 추가되었습니다. 자세한 내용은 <a class="reference internal" href="../outgoing/api_responses.html#api-response-trait-paginate"><span class="std std-ref">ResponseTrait::paginate()</span></a>를 참조하세요.</p></li>
+<li><p><strong>ResponseTrait:</strong> Added <code class="docutils literal notranslate"><span class="pre">paginate()</span></code> method to simplify paginated API responses. See <a class="reference internal" href="../outgoing/api_responses.html#api-response-trait-paginate"><span class="std std-ref">ResponseTrait::paginate()</span></a> for details.</p></li>
 <li><p><strong>Session:</strong> <code class="docutils literal notranslate"><span class="pre">RedisHandler</span></code>에 <code class="docutils literal notranslate"><span class="pre">persistent</span></code> 설정 항목이 추가되었습니다.</p></li>
 <li><p><strong>Session:</strong> <code class="docutils literal notranslate"><span class="pre">PersistsConnection</span></code> 트레이트를 통해 Redis 및 Memcached 세션 핸들러에 연결 지속성이 추가되어 요청 간 연결을 재사용함으로써 워커 모드에서 성능이 향상됩니다.</p></li>
 <li><p><strong>Time:</strong> <code class="docutils literal notranslate"><span class="pre">Time::addCalendarMonths()</span></code>와 <code class="docutils literal notranslate"><span class="pre">Time::subCalendarMonths()</span></code> 메서드가 추가되었습니다.</p></li>
@@ -751,7 +751,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 10월 13, 2026
+      <span class="lastupdated">최종 업데이트: 11월 02, 2026
       </span></p>
   </div>
 

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>데이터베이스연결 &mdash; CodeIgniter 4.7.5 문서</title>
+  <title>데이터베이스연결 &mdash; CodeIgniter 4.7.6 문서</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=eacb1234" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
@@ -15,13 +15,13 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=eb4ecb32"></script>
+      <script src="../_static/documentation_options.js?v=461ebbfe"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=afa94a99"></script>
       <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
       <script src="../_static/js/carbon.js?v=b287325f"></script>
-      <script src="../_static/js/version_switcher.js?v=124a45e9"></script>
+      <script src="../_static/js/version_switcher.js?v=2d2083b2"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
@@ -388,7 +388,9 @@
 <section id="reconnecting-keeping-the-connection-alive">
 <h2><a class="toc-backref" href="#id9" role="doc-backlink">다시연결/연결유지</a><a class="headerlink" href="#reconnecting-keeping-the-connection-alive" title="Link to this heading"></a></h2>
 <p>무거운PHP작업(예:이미지처리)을수행하는동안데이터베이스서버의유휴시간초과가초과되면,추가쿼리를보내기전에<code class="docutils literal notranslate"><span class="pre">reconnect()</span></code>메서드호출을고려해야합니다.이를통해연결을정상적으로유지하거나다시설정할수있습니다.</p>
-<p><code class="docutils literal notranslate"><span class="pre">reconnect()</span></code>메서드는서버핑확인을통해연결이여전히활성 상태인지확인합니다.연결이끊어진경우연결을닫았다다시설정합니다.</p>
+<p><code class="docutils literal notranslate"><span class="pre">reconnect()</span></code> 메서드는 서버에 핑을 보내 연결이 여전히 살아 있는지 확인합니다. 연결이 끊어진 경우에는 연결을 닫고 다시 맺습니다. 열려 있던 트랜잭션은 이전 연결과 함께 종료됩니다. <code class="docutils literal notranslate"><span class="pre">reconnect()</span></code>는 새 연결을 열기 전에 트랜잭션 깊이를 초기화하고 트랜잭션을 실패로 표시하므로, <code class="docutils literal notranslate"><span class="pre">transComplete()</span></code>는 성공을 보고하지 않습니다. OCI8에서는 커밋 모드가 자동 커밋으로 돌아갑니다.</p>
+<p>위에서 설명한 트랜잭션 상태 초기화는 <code class="docutils literal notranslate"><span class="pre">ping()</span></code>이 false를 반환할 때만 발생합니다. PostgreSQL에서는 <code class="docutils literal notranslate"><span class="pre">ping()</span></code>이 <code class="docutils literal notranslate"><span class="pre">pg_ping()</span></code>을 사용하는데, 이는 끊어진 연결을 다시 맺고 true를 반환할 수 있습니다. 이 경우 <code class="docutils literal notranslate"><span class="pre">reconnect()</span></code>는 트랜잭션 상태를 초기화하지 않습니다.</p>
+<p>끊어진 트랜잭션은 새 연결에서 재개되지 않습니다. 이후의 쓰기 작업은 자동으로 커밋될 수 있으며 <code class="docutils literal notranslate"><span class="pre">transComplete()</span></code>를 호출해도 롤백할 수 없습니다. 작업이 원자적으로 유지되어야 한다면 남은 쿼리의 실행을 중단하십시오. 전체 작업을 재시도할지 여부를 결정하기 전에, 중첩된 트랜잭션 그룹을 포함해 전체 트랜잭션을 소유한 애플리케이션 레벨에서 장애를 처리하십시오.</p>
 <div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="nv">$db</span><span class="o">-&gt;</span><span class="na">reconnect</span><span class="p">();</span>
 </pre></div>
 </div>
@@ -414,7 +416,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 10월 13, 2026
+      <span class="lastupdated">최종 업데이트: 11월 02, 2026
       </span></p>
   </div>
 

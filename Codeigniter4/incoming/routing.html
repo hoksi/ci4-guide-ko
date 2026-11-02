@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>URI 라우팅 &mdash; CodeIgniter 4.7.5 문서</title>
+  <title>URI 라우팅 &mdash; CodeIgniter 4.7.6 문서</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=eacb1234" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
@@ -15,13 +15,13 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=eb4ecb32"></script>
+      <script src="../_static/documentation_options.js?v=461ebbfe"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=afa94a99"></script>
       <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
       <script src="../_static/js/carbon.js?v=b287325f"></script>
-      <script src="../_static/js/version_switcher.js?v=124a45e9"></script>
+      <script src="../_static/js/version_switcher.js?v=2d2083b2"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
@@ -932,6 +932,10 @@
 </pre></div>
 </div>
 <p>이 예제는 도메인이 정확히 <strong>accounts.example.com</strong>과 일치할 때만 지정한 호스트가 동작하도록 허용합니다. 메인 사이트 <strong>example.com</strong>에서는 동작하지 않습니다.</p>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p><code class="docutils literal notranslate"><span class="pre">hostname</span></code> 옵션은 포트가 있을 경우 이를 포함한 요청의 전체 <code class="docutils literal notranslate"><span class="pre">HTTP_HOST</span></code> 값과 비교됩니다. 애플리케이션이 표준이 아닌 포트(예: Docker 뒤의 <code class="docutils literal notranslate"><span class="pre">localhost:8080</span></code>이나 <code class="docutils literal notranslate"><span class="pre">php</span> <span class="pre">spark</span> <span class="pre">serve</span></code> 사용 시)로 서비스되는 경우, 라우트가 일치하려면 <code class="docutils literal notranslate"><span class="pre">hostname</span></code> 옵션에 포트를 반드시 포함해야 합니다. 예를 들어 <code class="docutils literal notranslate"><span class="pre">['hostname'</span> <span class="pre">=&gt;</span> <span class="pre">'localhost:8080']</span></code>은 <code class="docutils literal notranslate"><span class="pre">localhost:8080</span></code>으로의 요청에만 일치합니다.</p>
+</div>
 <section id="restrict-by-multiple-hostnames">
 <h4><a class="toc-backref" href="#id41" role="doc-backlink">여러 호스트 이름으로 제한</a><a class="headerlink" href="#restrict-by-multiple-hostnames" title="Link to this heading"></a></h4>
 <div class="versionadded">
@@ -1615,7 +1619,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 10월 13, 2026
+      <span class="lastupdated">최종 업데이트: 11월 02, 2026
       </span></p>
   </div>
 

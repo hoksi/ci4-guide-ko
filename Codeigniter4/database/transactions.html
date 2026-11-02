@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>트랜잭션 &mdash; CodeIgniter 4.7.5 문서</title>
+  <title>트랜잭션 &mdash; CodeIgniter 4.7.6 문서</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=34bb78ad" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme.css?v=eacb1234" />
       <link rel="stylesheet" type="text/css" href="../_static/css/citheme_dark.css?v=2b70fae9" />
@@ -15,13 +15,13 @@
     <link rel="shortcut icon" href="../_static/favicon.ico"/>
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="../_static/documentation_options.js?v=eb4ecb32"></script>
+      <script src="../_static/documentation_options.js?v=461ebbfe"></script>
       <script src="../_static/doctools.js?v=9bcbadda"></script>
       <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
       <script src="../_static/translations.js?v=afa94a99"></script>
       <script src="../_static/js/citheme.js?v=e0bcfc84"></script>
       <script src="../_static/js/carbon.js?v=b287325f"></script>
-      <script src="../_static/js/version_switcher.js?v=124a45e9"></script>
+      <script src="../_static/js/version_switcher.js?v=2d2083b2"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="색인" href="../genindex.html" />
     <link rel="search" title="검색" href="../search.html" />
@@ -307,7 +307,8 @@
 <li><p><a class="reference internal" href="#disabling-transactions" id="id8">거래 비활성화</a></p></li>
 <li><p><a class="reference internal" href="#test-mode" id="id9">테스트 모드</a></p></li>
 <li><p><a class="reference internal" href="#running-transactions-manually" id="id10">수동으로 트랜잭션 실행</a></p></li>
-<li><p><a class="reference internal" href="#nested-transactions" id="id11">중첩된 트랜잭션</a></p></li>
+<li><p><a class="reference internal" href="#mysql-deadlocks" id="id11">MySQL 데드락</a></p></li>
+<li><p><a class="reference internal" href="#nested-transactions" id="id12">중첩된 트랜잭션</a></p></li>
 </ul>
 </nav>
 <section id="codeigniter-s-approach-to-transactions">
@@ -454,8 +455,14 @@
 <p>수동 트랜잭션을 실행할 때 <code class="docutils literal notranslate"><span class="pre">$this-&gt;db-&gt;transBegin()</span></code>을 사용하세요. <strong>NOT</strong> <code class="docutils literal notranslate"><span class="pre">$this-&gt;db-&gt;transStart()</span></code>.</p>
 </div>
 </section>
+<section id="mysql-deadlocks">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">MySQL 데드락</a><a class="headerlink" href="#mysql-deadlocks" title="Link to this heading"></a></h2>
+<p>InnoDB 오류 1213은 희생된 트랜잭션을 롤백시킵니다. CodeIgniter는 해당 트랜잭션을 열린 상태로 유지합니다. 같은 연결에서 <code class="docutils literal notranslate"><span class="pre">query()</span></code>, <code class="docutils literal notranslate"><span class="pre">simpleQuery()</span></code>, 또는 Query Builder를 통해 실행되는 다음 구문은 새 서버 트랜잭션을 시작하므로, 쓰기는 자동 커밋되지 않습니다. 롤백은 가장 바깥쪽 트랜잭션이 끝날 때 일어납니다: <code class="docutils literal notranslate"><span class="pre">transCommit()</span></code>은 해당 서버 트랜잭션을 롤백하고 false를 반환하므로, 반환 시점에는 트랜잭션이 이미 종료된 상태이며 <code class="docutils literal notranslate"><span class="pre">transComplete()</span></code>도 이를 롤백합니다. 중첩된 깊이에서는 <code class="docutils literal notranslate"><span class="pre">transCommit()</span></code>이 여전히 true를 반환하며 깊이만 감소시킵니다.</p>
+<p>프리페어드 쿼리는 이 처리 대상에 포함되지 않습니다. 프리페어드 쿼리에서 발생한 데드락은 감지되지 않으며, 데드락 이후에 실행된 프리페어드 쿼리는 새 서버 트랜잭션을 시작하지 않습니다.</p>
+<p>오류 1205는 이런 방식으로 처리되지 않습니다. InnoDB가 해당 트랜잭션을 롤백했는지는 <code class="docutils literal notranslate"><span class="pre">innodb_rollback_on_timeout</span></code>에 따라 결정되며, 메시지는 어느 경우든 동일합니다.</p>
+</section>
 <section id="nested-transactions">
-<h2><a class="toc-backref" href="#id11" role="doc-backlink">중첩된 트랜잭션</a><a class="headerlink" href="#nested-transactions" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">중첩된 트랜잭션</a><a class="headerlink" href="#nested-transactions" title="Link to this heading"></a></h2>
 <p>CodeIgniter에서는 가장 바깥쪽 또는 최상위 트랜잭션 명령만 실행되는 방식으로 트랜잭션을 중첩할 수 있습니다. 트랜잭션 블록 내에 원하는 만큼 <code class="docutils literal notranslate"><span class="pre">transStart()</span></code>/<code class="docutils literal notranslate"><span class="pre">transComplete()</span></code> 또는 <code class="docutils literal notranslate"><span class="pre">transBegin()</span></code>/<code class="docutils literal notranslate"><span class="pre">transCommit()</span></code>/<code class="docutils literal notranslate"><span class="pre">transRollback()</span></code> 쌍을 포함할 수 있습니다. CodeIgniter는 트랜잭션 “깊이”를 추적하고 가장 바깥쪽 레이어(깊이 0)에서만 조치를 취합니다.</p>
 <div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
 
@@ -487,7 +494,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 10월 13, 2026
+      <span class="lastupdated">최종 업데이트: 11월 02, 2026
       </span></p>
   </div>
 
