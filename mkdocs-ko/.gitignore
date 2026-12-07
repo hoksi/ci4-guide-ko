@@ -1,0 +1,3 @@
+# Build output / local tooling
+site/
+.venv/
