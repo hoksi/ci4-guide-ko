@@ -365,6 +365,10 @@
 <span class="c1">// &lt;img src=&quot;http://site.com/index.php/images/picture.jpg&quot; alt=&quot;Me, demonstrating how to eat 4 slices of pizza at one time&quot; class=&quot;post_images&quot; width=&quot;200&quot; height=&quot;200&quot; title=&quot;That was quite a night&quot; rel=&quot;lightbox&quot;&gt;</span>
 </pre></div>
 </div>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>v4.7.7부터 <code class="docutils literal notranslate"><span class="pre">img()</span></code>는 <code class="docutils literal notranslate"><span class="pre">esc()</span></code>를 사용하여 <code class="docutils literal notranslate"><span class="pre">src</span></code>와 <code class="docutils literal notranslate"><span class="pre">$src</span></code> 배열의 속성 값을 자동으로 이스케이프합니다(배열/객체 형태의 <code class="docutils literal notranslate"><span class="pre">$attributes</span></code>에도 동일하게 적용됩니다). 이미 HTML 이스케이프된 값을 전달하면 다시 이스케이프되어 이중으로 처리되므로 주의하세요. 문자열 형태의 <code class="docutils literal notranslate"><span class="pre">$attributes</span></code>는 여전히 원시 HTML로 삽입됩니다.</p>
+</div>
 </dd></dl>
 
 <dl class="php function">
@@ -491,6 +495,10 @@
 <span class="k">echo</span> <span class="nx">script_tag</span><span class="p">(</span><span class="nv">$script</span><span class="p">);</span>
 <span class="c1">// &lt;script src=&quot;http://site.com/js/printer.js&quot; defer&gt;&lt;/script&gt;</span>
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>v4.7.7부터 <code class="docutils literal notranslate"><span class="pre">script_tag()</span></code>는 <code class="docutils literal notranslate"><span class="pre">esc()</span></code>를 사용하여 <code class="docutils literal notranslate"><span class="pre">src</span></code>와 <code class="docutils literal notranslate"><span class="pre">null</span></code>이 아닌 속성 값을 자동으로 이스케이프합니다. 이미 HTML 이스케이프된 값을 전달하면 다시 이스케이프되므로 주의하세요.</p>
 </div>
 </dd></dl>
 
@@ -716,6 +724,10 @@
   Your browser does not support the video tag.
 <span class="p">&lt;/</span><span class="nt">video</span><span class="p">&gt;</span>
 </pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>미디어 헬퍼 함수가 생성하는 속성 값(<code class="docutils literal notranslate"><span class="pre">src</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">kind</span></code>, <code class="docutils literal notranslate"><span class="pre">srclang</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">value</span></code>, <code class="docutils literal notranslate"><span class="pre">data</span></code>)은 자동으로 이스케이프됩니다. <code class="docutils literal notranslate"><span class="pre">$unsupportedMessage</span></code>, <code class="docutils literal notranslate"><span class="pre">$attributes</span></code>, <code class="docutils literal notranslate"><span class="pre">$tracks</span></code>, <code class="docutils literal notranslate"><span class="pre">$params</span></code> 매개변수는 원시 HTML로 삽입됩니다. 즉, 대체 링크나 속성 조각과 같은 신뢰할 수 있는 마크업만 전달해야 하며 이스케이프되지 않은 사용자 입력이 포함되어서는 안 됩니다.</p>
 </div>
 </dd></dl>
 
@@ -1030,7 +1042,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 

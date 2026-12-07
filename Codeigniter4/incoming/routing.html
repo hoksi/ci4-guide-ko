@@ -1351,6 +1351,10 @@
 </pre></div>
 </div>
 <p>그러면 <strong>product/123</strong>, <strong>product/123/456</strong>, <strong>product/123/456/789</strong> 등과 일치합니다. 그리고 URI가 <strong>product/123/456</strong>인 경우 <code class="docutils literal notranslate"><span class="pre">123/456</span></code>이 <code class="docutils literal notranslate"><span class="pre">Catalog::productLookup()</span></code> 메서드의 첫 번째 매개변수로 전달됩니다.</p>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>이 옵션을 활성화하면 역참조(back-reference)의 연속된 숫자(예: <code class="docutils literal notranslate"><span class="pre">$10</span></code>)는 <code class="docutils literal notranslate"><span class="pre">$1</span></code> 뒤에 <code class="docutils literal notranslate"><span class="pre">0</span></code>이 오는 것이 아니라 하나의 참조로 처리됩니다. <code class="docutils literal notranslate"><span class="pre">$0</span></code> 역참조는 일치하는 전체 경로로 해석됩니다. 역참조에 일치하는 캡처 그룹이 없으면 빈 문자열(<code class="docutils literal notranslate"><span class="pre">''</span></code>)로 해석됩니다.</p>
+</div>
 </section>
 </section>
 <section id="auto-routing-improved">
@@ -1619,7 +1623,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 

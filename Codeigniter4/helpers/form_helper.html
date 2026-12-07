@@ -358,6 +358,10 @@
 </dl>
 <p><code class="docutils literal notranslate"><span class="pre">Config\App::$baseURL</span></code><strong>을 기반으로 구성된</strong> 사이트 URL로 폼 여는 태그를 생성합니다. 선택적으로 폼 속성과 숨김 입력 필드를 추가할 수 있으며, <strong>app/Config/App.php</strong> 설정 파일의 <code class="docutils literal notranslate"><span class="pre">$charset</span></code> 속성에 따라 <cite>accept-charset</cite> 속성은 항상 추가됩니다.</p>
 <p>직접 HTML을 하드코딩하는 대신 이 태그를 사용하는 가장 큰 이점은 URL이 변경되더라도 사이트의 이식성을 높일 수 있다는 점입니다.</p>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>v4.7.7부터 <code class="docutils literal notranslate"><span class="pre">form_open()</span></code>은 <code class="docutils literal notranslate"><span class="pre">esc()</span></code>를 사용하여 <code class="docutils literal notranslate"><span class="pre">$action</span></code> 속성 값을 자동으로 이스케이프합니다. 이스케이프되지 않은 원시 URL 또는 URI 문자열을 전달하세요. 이미 HTML 이스케이프된 값을 전달하면 다시 이스케이프되어 이중으로 처리됩니다.</p>
+</div>
 <p>간단한 예제입니다:</p>
 <div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
 
@@ -770,6 +774,12 @@
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">$options</span></code>로 전달된 배열이 다차원 배열이면 <code class="docutils literal notranslate"><span class="pre">form_dropdown()</span></code>은 배열 키를 레이블로 하는 &lt;optgroup&gt;을 생성합니다.</p>
+<p><strong>POST에서 자동 선택</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">$selected</span></code>에 값을 전달하지 않거나 빈 배열을 전달하면, <code class="docutils literal notranslate"><span class="pre">form_dropdown()</span></code>과 <code class="docutils literal notranslate"><span class="pre">form_multiselect()</span></code>는 필드 이름을 사용하여 현재 요청의 <code class="docutils literal notranslate"><span class="pre">$_POST</span></code> 데이터에서 선택된 옵션을 직접 추론하려고 시도합니다(끝에 붙은 <code class="docutils literal notranslate"><span class="pre">[]</span></code> 대괄호는 자동으로 제거됩니다).</p>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>이 대체 동작은 현재 요청의 <code class="docutils literal notranslate"><span class="pre">$_POST</span></code>만 검사합니다. <code class="docutils literal notranslate"><span class="pre">redirect()-&gt;withInput()</span></code>을 사용한 리다이렉트 이후의 이전 입력값은 복원하지 않습니다. 리다이렉트 이후에 제출된 값을 복원하려면 <code class="docutils literal notranslate"><span class="pre">$selected</span></code>에 <code class="docutils literal notranslate"><span class="pre">set_value()</span></code> 또는 <code class="docutils literal notranslate"><span class="pre">old()</span></code>를 명시적으로 전달하세요.</p>
+</div>
 </dd></dl>
 
 <dl class="php function">
@@ -793,6 +803,22 @@
 </dl>
 <p>표준 다중 선택 필드를 생성할 수 있습니다. 첫 번째 매개변수에는 필드 이름, 두 번째 매개변수에는 옵션의 연관 배열, 세 번째 매개변수에는 선택하려는 값이나 값들이 들어갑니다.</p>
 <p>매개변수 사용법은 위의 <a class="reference internal" href="#form_dropdown" title="form_dropdown"><code class="xref php php-func docutils literal notranslate"><span class="pre">form_dropdown()</span></code></a>과 동일하지만, 필드 이름은 POST 배열 구문(예: foo[])을 사용해야 합니다.</p>
+<p><code class="docutils literal notranslate"><span class="pre">$selected</span></code>를 생략하면 <code class="docutils literal notranslate"><span class="pre">$_POST['shirts']</span></code>에서 선택 항목이 자동으로 추론됩니다:</p>
+<div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
+
+<span class="c1">// If $_POST[&#39;shirts&#39;] contains [&#39;small&#39;, &#39;large&#39;]:</span>
+<span class="k">echo</span> <span class="nx">form_multiselect</span><span class="p">(</span><span class="s1">&#39;shirts[]&#39;</span><span class="p">,</span> <span class="nv">$options</span><span class="p">);</span>
+<span class="cm">/*</span>
+<span class="cm"> * Would produce:</span>
+<span class="cm"> * &lt;select name=&quot;shirts[]&quot; multiple=&quot;multiple&quot;&gt;</span>
+<span class="cm"> *     &lt;option value=&quot;small&quot; selected=&quot;selected&quot;&gt;Small Shirt&lt;/option&gt;</span>
+<span class="cm"> *     &lt;option value=&quot;med&quot;&gt;Medium Shirt&lt;/option&gt;</span>
+<span class="cm"> *     &lt;option value=&quot;large&quot; selected=&quot;selected&quot;&gt;Large Shirt&lt;/option&gt;</span>
+<span class="cm"> *     &lt;option value=&quot;xlarge&quot;&gt;Extra Large Shirt&lt;/option&gt;</span>
+<span class="cm"> * &lt;/select&gt;</span>
+<span class="cm"> */</span>
+</pre></div>
+</div>
 </dd></dl>
 
 <dl class="php function">
@@ -1337,7 +1363,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 

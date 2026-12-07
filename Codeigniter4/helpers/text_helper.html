@@ -896,7 +896,7 @@
 </dd>
 </dl>
 <p>이 함수는 중심 $phrase 앞뒤로 $radius 개수의 문자를 추출하고 앞뒤에 줄임표를 붙입니다.</p>
-<p>첫 번째 매개변수는 발췌할 텍스트이고, 두 번째는 앞뒤로 셀 중심 단어 또는 구문입니다. 세 번째 매개변수는 중심 구문 앞뒤로 셀 문자 수입니다. 구문을 전달하지 않으면 발췌문은 처음 $radius 개의 문자를 포함하고 끝에 줄임표가 붙습니다.</p>
+<p>첫 번째 매개변수는 발췌할 텍스트이고, 두 번째는 앞뒤로 셀 중심 단어 또는 구문입니다. 세 번째 매개변수는 중심 구문 앞뒤로 셀 문자 수입니다. 구문을 전달하지 않거나 텍스트에서 구문을 찾을 수 없는 경우, 반경(radius)을 기준으로 텍스트 처음부터 온전한 단어 단위로 발췌문을 추출하고 끝에 줄임표를 붙입니다.</p>
 <p>예시:</p>
 <div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
 
@@ -935,7 +935,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 

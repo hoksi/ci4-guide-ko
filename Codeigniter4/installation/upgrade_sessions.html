@@ -330,7 +330,7 @@
 <li><p>세션 데이터에 접근하려면 CI3 구문 <code class="docutils literal notranslate"><span class="pre">$this-&gt;session-&gt;name</span></code> 대신 <code class="docutils literal notranslate"><span class="pre">$session-&gt;item</span></code> 또는 <code class="docutils literal notranslate"><span class="pre">$session-&gt;get('item')</span></code> 구문을 사용하십시오.</p></li>
 <li><p>데이터를 설정하려면 <code class="docutils literal notranslate"><span class="pre">$this-&gt;session-&gt;set_userdata($array);</span></code> 대신 <code class="docutils literal notranslate"><span class="pre">$session-&gt;set($array);</span></code>를 사용하십시오.</p></li>
 <li><p>데이터를 제거하려면 <code class="docutils literal notranslate"><span class="pre">$this-&gt;session-&gt;unset_userdata('some_name');</span></code> 대신 <code class="docutils literal notranslate"><span class="pre">unset($_SESSION['some_name']);</span></code> 또는 <code class="docutils literal notranslate"><span class="pre">$session-&gt;remove('some_name');</span></code>를 사용하십시오.</p></li>
-<li><p>To mark session data as flashdata, which will only be available for the next request, use <code class="docutils literal notranslate"><span class="pre">$session-&gt;markAsFlashdata('item');</span></code> instead of <code class="docutils literal notranslate"><span class="pre">$this-&gt;session-&gt;mark_as_flash('item');</span></code></p></li>
+<li><p>다음 요청에서만 사용 가능한 플래시데이터로 세션 데이터를 표시하려면 <code class="docutils literal notranslate"><span class="pre">$this-&gt;session-&gt;mark_as_flash('item');</span></code> 대신 <code class="docutils literal notranslate"><span class="pre">$session-&gt;markAsFlashdata('item');</span></code>을 사용하십시오.</p></li>
 </ul>
 </div></blockquote>
 </li>
@@ -379,7 +379,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 

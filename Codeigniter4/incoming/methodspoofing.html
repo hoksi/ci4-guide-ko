@@ -298,7 +298,7 @@
 <span class="o">&lt;/</span><span class="nx">form</span><span class="o">&gt;</span>
 </pre></div>
 </div>
-<p>이 폼은 PUT 요청으로 변환되며, 라우팅과 IncomingRequest 클래스의 관점에서는 실제 PUT 요청으로 취급됩니다.</p>
+<p>이 폼은 PUT 요청으로 변환되며, 라우팅과 IncomingRequest 클래스, 그리고 <a class="reference internal" href="filters.html#filters-methods"><span class="std std-ref">메서드별 필터</span></a>입장에서도 실제 PUT 요청으로 취급됩니다. 예를 들어 <code class="docutils literal notranslate"><span class="pre">_method=PUT</span></code>을 사용하는 POST 폼은 <code class="docutils literal notranslate"><span class="pre">POST</span></code>용으로 설정된 필터가 아니라 <code class="docutils literal notranslate"><span class="pre">PUT</span></code>용으로 설정된 필터를 실행합니다. CSRF나 다른 보안 필터를 메서드별로 설정하는 경우, 보호해야 하는 모든 메서드를 포함하세요.</p>
 <p>사용하는 폼은 반드시 POST 요청이어야 합니다. GET 요청은 가장할 수 없습니다.</p>
 <div class="admonition note">
 <p class="admonition-title">참고</p>
@@ -318,7 +318,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 

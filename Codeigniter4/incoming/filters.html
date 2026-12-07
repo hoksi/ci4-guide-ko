@@ -590,12 +590,13 @@
 </section>
 </section>
 <section id="methods">
-<h4><a class="toc-backref" href="#id20" role="doc-backlink">$methods</a><a class="headerlink" href="#methods" title="Link to this heading"></a></h4>
+<span id="filters-methods"></span><h4><a class="toc-backref" href="#id20" role="doc-backlink">$methods</a><a class="headerlink" href="#methods" title="Link to this heading"></a></h4>
 <div class="admonition warning">
 <p class="admonition-title">경고</p>
 <p><code class="docutils literal notranslate"><span class="pre">$methods</span></code> 필터를 사용하려면 <a class="reference internal" href="routing.html#use-defined-routes-only"><span class="std std-ref">자동 라우팅(레거시) 비활성화</span></a>해야 합니다. <a class="reference internal" href="routing.html#auto-routing-legacy"><span class="std std-ref">자동 라우팅 (레거시)</span></a>는 모든 HTTP 메서드가 컨트롤러에 액세스할 수 있기 때문입니다. 예상하지 못한 메서드로 컨트롤러에 액세스하면 필터를 우회할 수 있습니다.</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">POST</span></code>, <code class="docutils literal notranslate"><span class="pre">GET</span></code>, <code class="docutils literal notranslate"><span class="pre">PUT</span></code> 등 특정 HTTP 메서드의 모든 요청에 필터를 적용할 수 있습니다. 값은 실행할 필터의 배열입니다:</p>
+<p><a class="reference internal" href="methodspoofing.html"><span class="doc">메서드 스푸핑</span></a>을 사용하는 POST 요청의 경우 <code class="docutils literal notranslate"><span class="pre">$methods</span></code>는 스푸핑된 메서드를 사용합니다. 예를 들어 <code class="docutils literal notranslate"><span class="pre">_method=PUT</span></code>을 사용하는 POST 폼은 <code class="docutils literal notranslate"><span class="pre">POST</span></code>용으로 설정된 필터가 아니라 <code class="docutils literal notranslate"><span class="pre">PUT</span></code>용으로 설정된 필터를 실행합니다.</p>
 <div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
 
 <span class="k">namespace</span> <span class="nx">Config</span><span class="p">;</span>
@@ -619,6 +620,7 @@
 <p class="admonition-title">참고</p>
 <p><code class="docutils literal notranslate"><span class="pre">$globals</span></code> 또는 <code class="docutils literal notranslate"><span class="pre">$filters</span></code> 속성과 달리 이들은 Before 필터로만 실행됩니다.</p>
 </div>
+<p>들어오는 메서드 토큰은 대소문자를 구분하지 않고 대문자 키와 일치하므로 <code class="docutils literal notranslate"><span class="pre">post</span></code>와 <code class="docutils literal notranslate"><span class="pre">POST</span></code>모두 <code class="docutils literal notranslate"><span class="pre">POST</span></code> 필터를 선택합니다.</p>
 <p>표준 HTTP 메서드 외에도 특수한 경우가 하나 있습니다: <code class="docutils literal notranslate"><span class="pre">CLI</span></code>. <code class="docutils literal notranslate"><span class="pre">CLI</span></code> 메서드는 명령줄에서 실행된 모든 요청에 적용됩니다.</p>
 <div class="admonition note">
 <p class="admonition-title">참고</p>
@@ -825,7 +827,7 @@ CodeIgniter\Filters\PageCache → CodeIgniter\Filters\PerformanceMetrics → Cod
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 

@@ -1072,6 +1072,16 @@
 <span class="c1">// Produces: GROUP BY title, date</span>
 </pre></div>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">경고</p>
+<p>첫 번째 매개변수는 값이 아니라 필드명 또는 SQL 표현식으로 처리됩니다. 서브쿼리나 함수 호출과 같은 표현식은 그대로 전달되므로 식별자 보호 기능이 여기서는 SQL 인젝션을 방지하지 못합니다. 허용된 열 목록을 기준으로 검증하지 않은 사용자 입력 데이터를 <code class="docutils literal notranslate"><span class="pre">groupBy()</span></code>에 전달하지 마세요.</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="x">$allowed = [&#39;title&#39;, &#39;date&#39;, &#39;category&#39;];</span>
+<span class="x">$group   = in_array($group, $allowed, true) ? $group : &#39;title&#39;;</span>
+
+<span class="x">$builder-&gt;groupBy($group);</span>
+</pre></div>
+</div>
+</div>
 </section>
 <section id="builder-distinct">
 <h4>$builder-&gt;distinct()<a class="headerlink" href="#builder-distinct" title="Link to this heading"></a></h4>
@@ -1338,6 +1348,16 @@
 <span class="nv">$builder</span><span class="o">-&gt;</span><span class="na">orderBy</span><span class="p">(</span><span class="s1">&#39;name&#39;</span><span class="p">,</span> <span class="s1">&#39;ASC&#39;</span><span class="p">);</span>
 <span class="c1">// Produces: ORDER BY `title` DESC, `name` ASC</span>
 </pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">경고</p>
+<p>첫 번째 매개변수는 값이 아니라 필드명 또는 SQL 표현식으로 처리됩니다. 서브쿼리나 함수 호출과 같은 표현식은 그대로 전달되므로 식별자 보호 기능이 여기서는 SQL 인젝션을 방지하지 못합니다. 쿼리 문자열의 정렬 열과 같은 사용자 입력 데이터를 허용된 열 목록을 기준으로 검증하지 않은 채 <code class="docutils literal notranslate"><span class="pre">orderBy()</span></code>에 전달하지 마세요.</p>
+<div class="highlight-php notranslate"><div class="highlight"><pre><span></span><span class="x">$allowed = [&#39;title&#39;, &#39;name&#39;, &#39;created_at&#39;];</span>
+<span class="x">$sort    = in_array($sort, $allowed, true) ? $sort : &#39;created_at&#39;;</span>
+
+<span class="x">$builder-&gt;orderBy($sort, $direction === &#39;asc&#39; ? &#39;ASC&#39; : &#39;DESC&#39;);</span>
+</pre></div>
+</div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">RANDOM</span></code> 방향 옵션을 선택하면 숫자 시드 값을 지정하지 않는 한 첫 번째 매개변수가 무시됩니다.</p>
 <div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
@@ -4109,7 +4129,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 

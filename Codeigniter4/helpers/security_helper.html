@@ -328,7 +328,7 @@
 </dd>
 </dl>
 <p>디렉터리 탐색 공격으로부터 보호합니다.</p>
-<p>백슬래시는 항상 제거됩니다. <code class="docutils literal notranslate"><span class="pre">$relativePath</span></code>가 <code class="docutils literal notranslate"><span class="pre">true</span></code>이면 <code class="docutils literal notranslate"><span class="pre">path/to/file.txt</span></code>와 같은 상대 경로를 허용하기 위해 슬래시는 그대로 유지되며, 상위 디렉터리 이동 시퀀스(<code class="docutils literal notranslate"><span class="pre">../</span></code>)는 제거됩니다.</p>
+<p>백슬래시는 항상 제거됩니다. <code class="docutils literal notranslate"><span class="pre">$relativePath</span></code>가 <code class="docutils literal notranslate"><span class="pre">true</span></code>이면 <code class="docutils literal notranslate"><span class="pre">path/to/file.txt</span></code>와 같은 상대 경로를 허용하기 위해 슬래시는 그대로 유지되며, 상위 디렉터리 이동 시퀀스(<code class="docutils literal notranslate"><span class="pre">../</span></code>)와 선행 슬래시는 제거됩니다.</p>
 <div class="admonition note">
 <p class="admonition-title">참고</p>
 <p>이 헬퍼에 상대 경로를 전달할 때는 Windows를 포함해 디렉터리 구분자로 슬래시(<code class="docutils literal notranslate"><span class="pre">/</span></code>)를 사용하십시오.</p>
@@ -352,7 +352,11 @@
 <dd class="field-odd"><p><span><code class="xref php php-obj docutils literal notranslate"><span class="pre">string</span></code></span></p>
 </dd>
 </dl>
-<p>이 함수는 문자열에서 이미지 태그를 제거하는 보안 함수입니다. 이미지 URL은 일반 텍스트로 남겨둡니다.</p>
+<p>이 함수는 이미지 태그를 해당 <code class="docutils literal notranslate"><span class="pre">src</span></code> 값으로 치환하고, <code class="docutils literal notranslate"><span class="pre">src</span></code>가 없는 태그는 제거합니다. HTML을 정제하거나 반환 값을 이스케이프하지는 않습니다. 결과를 텍스트로 표시할 때는 적절한 이스케이프를 적용하세요.</p>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>태그 치환에 실패하거나 반복 한도에 도달하면, 남아 있는 <code class="docutils literal notranslate"><span class="pre">&lt;img</span></code> 접두사는 <code class="docutils literal notranslate"><span class="pre">&amp;lt;img</span></code>로 이스케이프되므로 결과에 이스케이프된 태그 텍스트가 포함될 수 있습니다.</p>
+</div>
 <p>예시:</p>
 <div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
 
@@ -401,7 +405,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 

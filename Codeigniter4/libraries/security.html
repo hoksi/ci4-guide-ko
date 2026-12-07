@@ -539,7 +539,7 @@
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>특정 메서드에 대해서만 CSRF 필터를 활성화하는 것도 가능합니다.</p>
+<p>특정 메서드에 대해서만 CSRF 필터를 활성화할 수도 있습니다. <a class="reference internal" href="../incoming/methodspoofing.html"><span class="doc">메서드 스푸핑</span></a>을 통해 도달하는 메서드를 포함하여 CSRF 보호가 필요한 모든 메서드를 포함하세요:</p>
 <div class="highlight-html+php notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;?</span><span class="nx">php</span>
 
 <span class="k">namespace</span> <span class="nx">Config</span><span class="p">;</span>
@@ -549,14 +549,18 @@
 <span class="k">class</span> <span class="nc">Filters</span> <span class="k">extends</span> <span class="nx">BaseConfig</span>
 <span class="p">{</span>
     <span class="k">public</span> <span class="nv">$methods</span> <span class="o">=</span> <span class="p">[</span>
-        <span class="s1">&#39;GET&#39;</span>  <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">&#39;csrf&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;POST&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">&#39;csrf&#39;</span><span class="p">],</span>
+        <span class="s1">&#39;GET&#39;</span>    <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">&#39;csrf&#39;</span><span class="p">],</span>
+        <span class="s1">&#39;POST&#39;</span>   <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">&#39;csrf&#39;</span><span class="p">],</span>
+        <span class="s1">&#39;PUT&#39;</span>    <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">&#39;csrf&#39;</span><span class="p">],</span>
+        <span class="s1">&#39;PATCH&#39;</span>  <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">&#39;csrf&#39;</span><span class="p">],</span>
+        <span class="s1">&#39;DELETE&#39;</span> <span class="o">=&gt;</span> <span class="p">[</span><span class="s1">&#39;csrf&#39;</span><span class="p">],</span>
     <span class="p">];</span>
 
     <span class="c1">// ...</span>
 <span class="p">}</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">GET</span></code> 항목은 <code class="docutils literal notranslate"><span class="pre">form_open()</span></code>이 GET 페이지에 표시되는 폼에 CSRF 필드를 추가할 수 있게 합니다. 내장 CSRF 필터는 POST, PUT, PATCH, DELETE 요청만 검증합니다.</p>
 <div class="admonition warning">
 <p class="admonition-title">경고</p>
 <p><code class="docutils literal notranslate"><span class="pre">$methods</span></code> 필터를 사용하는 경우 <a class="reference internal" href="../incoming/routing.html#use-defined-routes-only"><span class="std std-ref">자동 라우팅(레거시)</span></a>를 비활성화해야 합니다. 왜냐하면 <a class="reference internal" href="../incoming/routing.html#auto-routing-legacy"><span class="std std-ref">자동 라우팅 (레거시)</span></a>는 모든 HTTP 메서드로 컨트롤러에 접근할 수 있게 허용하기 때문입니다. 예상하지 못한 메서드로 컨트롤러에 접근하면 필터를 우회할 수 있습니다.</p>
@@ -633,7 +637,7 @@
 
   <div role="contentinfo">
     <p>&#169; Copyright 2019-2026 CodeIgniter Foundation.
-      <span class="lastupdated">최종 업데이트: 11월 02, 2026
+      <span class="lastupdated">최종 업데이트: 12월 07, 2026
       </span></p>
   </div>
 
