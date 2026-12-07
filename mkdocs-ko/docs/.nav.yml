@@ -1,12 +1,12 @@
 nav:
-  - Home: index.md
-  - "Welcome to CodeIgniter4":
+  - 홈: index.md
+  - "CodeIgniter4에 오신 것을 환영합니다":
       - intro/index.md
       - intro/requirements.md
       - intro/credits.md
       - intro/psr.md
-      - "License Agreement": license.md
-  - "Installation":
+      - "MIT 라이선스 (MIT)": license.md
+  - "설치":
       - installation/index.md
       - installation/installing_composer.md
       - installation/installing_manual.md
@@ -14,7 +14,7 @@ nav:
       - installation/worker_mode.md
       - installation/troubleshooting.md
       - installation/deployment.md
-      - "Change Logs":
+      - "변경 로그":
           - changelogs/index.md
           - changelogs/v4.7.7.md
           - changelogs/v4.7.6.md
@@ -97,7 +97,7 @@ nav:
           - changelogs/v4.0.0-alpha.3.md
           - changelogs/v4.0.0-alpha.2.md
           - changelogs/v4.0.0-alpha.1.md
-      - "Upgrading From a Previous Version":
+      - "이전 버전에서 업그레이드":
           - installation/upgrading.md
           - installation/backward_compatibility_notes.md
           - installation/upgrade_477.md
@@ -162,7 +162,7 @@ nav:
           - installation/upgrade_410.md
           - installation/upgrade_405.md
           - installation/upgrade_404.md
-          - "Upgrading from 3.x to 4.x":
+          - "3.x에서 4.x로 업그레이드":
               - installation/upgrade_4xx.md
               - installation/upgrade_models.md
               - installation/upgrade_views.md
@@ -184,21 +184,21 @@ nav:
               - installation/upgrade_validations.md
               - installation/upgrade_view_parser.md
       - installation/repositories.md
-  - "Guides":
+  - "가이드":
       - guides/index.md
-      - "Build Your First Application":
+      - "첫 번째 애플리케이션 만들기":
           - guides/first-app/index.md
           - guides/first-app/static_pages.md
           - guides/first-app/news_section.md
           - guides/first-app/create_news_items.md
           - guides/first-app/conclusion.md
-      - "Getting Started with REST APIs":
+      - "REST API 시작하기":
           - guides/api/index.md
           - guides/api/first-endpoint.md
           - guides/api/database-setup.md
           - guides/api/controller.md
           - guides/api/conclusion.md
-  - "CodeIgniter4 Overview":
+  - "CodeIgniter4 개요":
       - concepts/index.md
       - concepts/structure.md
       - concepts/mvc.md
@@ -208,7 +208,7 @@ nav:
       - concepts/http.md
       - concepts/security.md
       - concepts/goals.md
-  - "General Topics":
+  - "일반 주제":
       - general/index.md
       - general/configuration.md
       - general/urls.md
@@ -221,7 +221,7 @@ nav:
       - general/modules.md
       - general/managing_apps.md
       - general/environments.md
-  - "Controllers and Routing":
+  - "컨트롤러와 라우팅":
       - incoming/index.md
       - incoming/routing.md
       - incoming/controllers.md
@@ -234,7 +234,7 @@ nav:
       - incoming/content_negotiation.md
       - incoming/methodspoofing.md
       - incoming/restful.md
-  - "Building Responses":
+  - "응답 빌드":
       - outgoing/index.md
       - outgoing/views.md
       - outgoing/view_renderer.md
@@ -249,31 +249,31 @@ nav:
       - outgoing/csp.md
       - outgoing/localization.md
       - outgoing/alternative_php.md
-  - "Working with Databases":
+  - "데이터베이스 다루기":
       - database/index.md
-      - "Quick Start: Usage Examples": database/examples.md
-      - "Database Configuration": database/configuration.md
-      - "Connecting to a Database": database/connecting.md
-      - "Running Queries": database/queries.md
-      - "Generating Query Results": database/results.md
-      - "Query Helper Methods": database/helpers.md
-      - "Query Builder Class": database/query_builder.md
-      - "Transactions": database/transactions.md
-      - "Getting Metadata": database/metadata.md
-      - "Custom Function Calls": database/call_function.md
-      - "Database Events": database/events.md
-      - "Database Utilities": database/utilities.md
-  - "Modeling Data":
+      - "빠른 시작: 사용 예제": database/examples.md
+      - "데이터베이스 구성": database/configuration.md
+      - "데이터베이스 연결": database/connecting.md
+      - "쿼리 실행": database/queries.md
+      - "쿼리 결과 생성": database/results.md
+      - "쿼리 헬퍼 메서드": database/helpers.md
+      - "쿼리 빌더 클래스": database/query_builder.md
+      - "트랜잭션": database/transactions.md
+      - "메타데이터 가져오기": database/metadata.md
+      - "사용자 정의 함수 호출": database/call_function.md
+      - "데이터베이스 이벤트": database/events.md
+      - "데이터베이스 유틸리티": database/utilities.md
+  - "데이터 모델링":
       - models/index.md
-      - "Using CodeIgniter's Model": models/model.md
-      - "Using Entity Classes": models/entities.md
-  - "Managing Databases":
+      - "CodeIgniter 모델 사용": models/model.md
+      - "엔티티 클래스 사용하기": models/entities.md
+  - "데이터베이스 관리":
       - dbmgmt/index.md
-      - "Database Forge": dbmgmt/forge.md
-      - "Database Migrations": dbmgmt/migration.md
-      - "Database Seeding": dbmgmt/seeds.md
+      - "데이터베이스 Forge": dbmgmt/forge.md
+      - "데이터베이스 마이그레이션": dbmgmt/migration.md
+      - "데이터베이스 시딩": dbmgmt/seeds.md
       - dbmgmt/db_commands.md
-  - "Library Reference":
+  - "라이브러리 레퍼런스":
       - libraries/index.md
       - libraries/caching.md
       - libraries/cookies.md
@@ -296,7 +296,7 @@ nav:
       - libraries/uri.md
       - libraries/user_agent.md
       - libraries/validation.md
-  - "Helpers":
+  - "헬퍼":
       - helpers/index.md
       - helpers/array_helper.md
       - helpers/cookie_helper.md
@@ -311,20 +311,20 @@ nav:
       - helpers/text_helper.md
       - helpers/url_helper.md
       - helpers/xml_helper.md
-  - "Testing":
+  - "테스트":
       - testing/index.md
-      - "Getting Started": testing/overview.md
-      - "Database": testing/database.md
-      - "Generating Data": testing/fabricator.md
-      - "Controller Testing": testing/controllers.md
-      - "HTTP Testing": testing/feature.md
+      - "시작하기": testing/overview.md
+      - "데이터베이스": testing/database.md
+      - "테스트 데이터 생성": testing/fabricator.md
+      - "컨트롤러 테스트": testing/controllers.md
+      - "HTTP 테스트": testing/feature.md
       - testing/response.md
       - testing/cli.md
-      - "Mocking": testing/mocking.md
+      - "모킹": testing/mocking.md
       - testing/benchmark.md
       - testing/debugging.md
-      - "Session Testing": testing/session_testing.md
-  - "Command Line Usage":
+      - "세션 테스트": testing/session_testing.md
+  - "명령줄 사용법":
       - cli/index.md
       - cli/cli_overview.md
       - cli/cli_controllers.md
@@ -334,7 +334,7 @@ nav:
       - cli/cli_library.md
       - cli/cli_signals.md
       - cli/cli_request.md
-  - "Extending CodeIgniter":
+  - "CodeIgniter 확장":
       - extending/index.md
       - extending/core_classes.md
       - extending/common.md

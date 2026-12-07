@@ -99,13 +99,13 @@ Cloudflare의 `CF-Connecting-IP`와 같은 CDN 전용 헤더의 경우, 필요�
 
 ## 동작 변경사항 {: #behavior-changes }
 
-### `form_open()`의 폼 헬퍼 이스케이프 {: #html-helper-escaping-in-img-and-script_tag }
+### `form_open()`의 폼 헬퍼 이스케이프 {: #form-helper-escaping-in-form_open }
 
 `form_open()`은 이제 `esc()`를 사용하여 `$action` 속성 값을 이스케이프합니다.
 
 이전에는 `form_open()`이 이스케이프 없이 `$action`을 `<form action="...">`에 직접 연결했습니다. `form_open()`은 이제 이스케이프되지 않은 URL 또는 URI 문자열을 기대합니다. 이전에 `$action`을 HTML 이스케이프했던(예: `esc()`나 `htmlspecialchars()`로 미리 이스케이프한) 애플리케이션은 해당 이스케이프 처리를 제거해야 합니다. 그렇지 않으면 `&amp;`와 같은 값이 이중으로 이스케이프되어 `&amp;amp;`가 됩니다.
 
-### `img()`와 `script_tag()`의 HTML 헬퍼 이스케이프 {: #url-helper-escaping-in-link-functions }
+### `img()`와 `script_tag()`의 HTML 헬퍼 이스케이프 {: #html-helper-escaping-in-img-and-script_tag }
 
 `img()`와 `script_tag()`는 이제 `esc()`를 사용하여 `src`와 속성 값을 이스케이프합니다:
 
@@ -114,13 +114,13 @@ Cloudflare의 `CF-Connecting-IP`와 같은 CDN 전용 헤더의 경우, 필요�
 
 이전에는 `img()`가 상대 `src` 문자열이나 `$src` 배열의 값을 이스케이프하지 않았고, `script_tag()`도 `src`나 어떤 속성 값도 이스케이프하지 않았습니다. 이미 HTML 이스케이프된 값(예: `esc()`나 `htmlspecialchars()`로 미리 이스케이프된 값)을 전달했던 애플리케이션은 이제 `&amp;`가 `&amp;amp;`가 되는 것과 같이 이중으로 이스케이프된 결과를 보게 됩니다. 헬퍼가 값을 한 번만 이스케이프하도록 대신 원시의 이스케이프되지 않은 값을 전달하세요.
 
-### 링크 함수에서의 URL 헬퍼 이스케이프 {: #url-helper-auto_link }
+### 링크 함수에서의 URL 헬퍼 이스케이프 {: #url-helper-escaping-in-link-functions }
 
 `anchor()`, `anchor_popup()`, `mailto()`는 이제 `href` 속성에서 `esc()`로 URL이나 이메일 주소를 이스케이프하며, `anchor_popup()`은 `onclick`의 JavaScript 문자열에 대해서도 이를 이스케이프합니다. 제목이 주어지지 않으면 제목으로 사용되는 URL이나 이메일 주소도 이스케이프됩니다.
 
 이전에는 이러한 값이 원시 HTML로 삽입되었습니다. 이미 HTML 이스케이프된 URL(예: `a?x=1&amp;y=2`)을 전달했던 애플리케이션은 이제 이중으로 이스케이프된 결과를 보게 됩니다. 대신 원시 URL을 전달하세요. `$title` 인수는 여전히 원시 HTML로 삽입됩니다.
 
-### URL 헬퍼 `auto_link()` {: #non-uppercase-http-methods-now-run-method-filters-and-csrf-protection }
+### URL 헬퍼 `auto_link()` {: #url-helper-auto_link }
 
 보안상의 이유로, `auto_link()`는 더 이상 `javascript`,
 `vbscript`, `data` 스킴을 사용하는 URL에 대해 링크를 생성하지 않습니다. `://`가 뒤따르는 다른 URI 스킴과
@@ -138,7 +138,7 @@ URL 링크 안의 이메일 주소도 더 이상 별도로 처리되지 않습�
 echo auto_link(esc($userText));
 ```
 
-### 대문자가 아닌 HTTP 메서드도 이제 메서드 필터와 CSRF 보호를 실행함 {: #project-files }
+### 대문자가 아닌 HTTP 메서드도 이제 메서드 필터와 CSRF 보호를 실행함 {: #non-uppercase-http-methods-now-run-method-filters-and-csrf-protection }
 
 대문자가 아닌 HTTP 메서드를 그대로 PHP에 전달하는 서버에서는, `post`와 같은 요청이 `POST` 핸들러로 라우팅되면서도 `Config\Filters::$methods['POST']`에 설정된 필터와 CSRF 검증을 건너뛰었습니다. 이러한 요청은 이제 대문자 요청과 동일한 메서드별 필터와 CSRF 검사를 실행합니다. `IncomingRequest::is()`와 자동 리다이렉트 상태 선택도 이를 일관되게 처리합니다. `getMethod()`는 여전히 전달받은 그대로의 메서드를 반환합니다.
 
@@ -146,18 +146,18 @@ JSON도 멀티파트도 아닌 `PUT`, `PATCH`, `DELETE` 요청의 경우, `Valid
 
 대문자가 아닌 메서드를 전송하는 클라이언트를 사용하는 애플리케이션은 표준 대문자 메서드를 전송하고 필요한 경우 유효한 CSRF 토큰을 함께 제공해야 합니다. 이전에는 토큰 없이도 허용되던 요청이 이제는 403 응답을 받을 수 있습니다. 전역 필터와 라우트별 필터는 영향을 받지 않습니다.
 
-## 프로젝트 파일 {: #content-changes }
+## 프로젝트 파일 {: #project-files }
 
 **프로젝트 공간** (root, app, public, writable)의 일부 파일이 업데이트되었습니다. 이 파일들은 **system** 범위 밖에 있으므로 직접 개입하지 않으면 변경되지 않습니다.
 
 !!! note "참고"
     프로젝트 공간의 변경 사항 병합을 도와주는 서드파티 CodeIgniter 모듈이 있습니다: [Packagist에서 탐색](https://packagist.org/explore/?query=codeigniter4%20updates).
 
-### 내용 변경사항 {: #config }
+### 내용 변경사항 {: #content-changes }
 
 다음 파일들은 중요한 변경(사용 중단 또는 시각적 조정 포함)이 있었으며, 업데이트된 버전을 애플리케이션에 병합하는 것을 권장합니다:
 
-#### 설정 {: #all-changes }
+#### 설정 {: #config }
 
 - app/Config/App.php
 - app/Config/Boot/development.php

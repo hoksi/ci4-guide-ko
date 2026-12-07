@@ -1,0 +1,89 @@
+# Deploy build: Korean-only, no i18n plugin, no /ko/ prefix.
+# docs/ here is deploy_stage/docs (staged by build_ko_deploy.sh), where
+# every *.md has already been promoted from its *.ko.md sibling.
+INHERIT: deploy_stage/docs/.nav.yml
+
+site_name: CodeIgniter4 사용자 가이드
+site_description: CodeIgniter 4 프레임워크 한국어 사용자 가이드
+site_url: https://www.cikorea.net/docs/ci4/
+docs_dir: deploy_stage/docs
+use_directory_urls: false
+
+exclude_docs: |
+  overrides/
+  requirements.txt
+
+theme:
+  name: material
+  custom_dir: deploy_stage/docs/overrides
+  logo: assets/flame.svg
+  favicon: assets/favicon.ico
+  font: false
+  language: ko
+  icon:
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: codeigniter
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - content.code.copy
+    - navigation.footer
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - search.share
+    - navigation.path
+    - toc.follow
+
+extra:
+  homepage: https://www.cikorea.net
+  generator: false
+
+repo_name: codeigniter4/CodeIgniter4
+repo_url: https://github.com/codeigniter4/CodeIgniter4
+copyright: Copyright &copy; 2019-2026 CodeIgniter Foundation.
+
+validation:
+  anchors: warn
+
+plugins:
+  - search
+
+markdown_extensions:
+  - attr_list
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      extend_pygments_lang:
+        - name: php
+          lang: php
+          options:
+            startinline: true
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - tables
+
+extra_css:
+  - assets/css/fonts.css
+  - assets/css/codeigniter.css
+  - assets/css/codeigniter_dark_mode.css
+  - assets/css/layout.css
+  - assets/css/code.css
+
+extra_javascript:
+  - assets/js/shortcuts.js
+  - assets/js/code.js
+  - assets/js/sidebar.js

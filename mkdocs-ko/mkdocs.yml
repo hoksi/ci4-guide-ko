@@ -1,9 +1,9 @@
 # The nav is docs/.nav.yml, kept up to date by admin/update-docs-nav.php.
 INHERIT: docs/.nav.yml
 
-site_name: CodeIgniter (ko migration workspace)
-site_description: Main user guide for the CodeIgniter 4 framework
-site_url: http://localhost:8000/
+site_name: CodeIgniter4 사용자 가이드
+site_description: CodeIgniter 4 프레임워크 한국어 사용자 가이드
+site_url: https://www.cikorea.net/docs/ci4/
 use_directory_urls: false
 
 # Files in docs/ that are not pages.
